@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cheapest Fuel Near Me (Fuel Map UK)</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header__title">
+        <div class="logo">FM</div>
+        <div>
+          <div class="title">Cheapest fuel near you</div>
+          <div class="subtitle">Powered by Fuel Map UK data</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="card">
+        <div class="row row--wrap row--gap">
+          <div class="field">
+            <label>Search radius (km)</label>
+            <input id="radius" type="number" min="1" max="100" step="1" value="10" />
+          </div>
+          <div class="field">
+            <label>Unleaded code</label>
+            <select id="fuelUnleaded">
+              <option value="E10" selected>E10 (Unleaded)</option>
+              <option value="E5">E5 (Super Unleaded)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Diesel code</label>
+            <select id="fuelDiesel">
+              <option value="B7S" selected>B7S (Diesel)</option>
+              <option value="B7P">B7P (Premium Diesel)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Results per fuel</label>
+            <input id="limit" type="number" min="1" max="25" step="1" value="5" />
+          </div>
+        </div>
+
+        <div class="row row--wrap row--gap actions">
+          <button id="btnLocate" class="btn btn--primary">Use my location</button>
+          <button id="btnSearch" class="btn">Search</button>
+          <button id="btnReset" class="btn btn--ghost">Reset</button>
+        </div>
+
+        <div class="row row--wrap row--gap">
+          <div class="field field--wide">
+            <label>Latitude</label>
+            <input id="lat" type="number" step="0.000001" placeholder="e.g. 51.5074" />
+          </div>
+          <div class="field field--wide">
+            <label>Longitude</label>
+            <input id="lng" type="number" step="0.000001" placeholder="e.g. -0.1278" />
+          </div>
+        </div>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <h2>Unleaded</h2>
+          <div id="unleadedCheapest" class="cheapest"></div>
+          <div id="unleadedStats" class="stats"></div>
+          <div id="unleadedList" class="list"></div>
+        </div>
+
+        <div class="card">
+          <h2>Diesel</h2>
+          <div id="dieselCheapest" class="cheapest"></div>
+          <div id="dieselStats" class="stats"></div>
+          <div id="dieselList" class="list"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Notes</h2>
+        <ul class="notes">
+          <li>
+            This app calls your local backend, which proxies Fuel Map UK endpoints like
+            <code>/api/superprices.php</code> and <code>/api/station.php</code>.
+          </li>
+          <li>
+            Prices are shown in <strong>pence per litre</strong> (ppl). Station details are fetched only for the
+            cheapest result per fuel to keep it fast.
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+
